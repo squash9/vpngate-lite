@@ -26,10 +26,9 @@ jobs:
       - name: Probe VPN Gate nodes (SSTP handshake + speed)
         run: |
           python vpngate_lite.py --out out --concurrency 6
-      - name: Probe GB/TR/FR/DE free proxies
-          run:   |
 
-        python extra_probe.py --append out/nodes.txt
+      - name: Probe GB/TR/FR/DE free proxies
+        run: python extra_probe.py --append out/nodes.txt
 
       - name: Commit results
         run: |
