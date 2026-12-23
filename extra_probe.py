@@ -13,9 +13,14 @@ import sys
 import time
 import urllib.request
 
-COUNTRIES = {"GB": "英国", "TR": "土耳其", "FR": "法国", "DE": "德国"}
-MAX_KEEP = 10          # per country
-MAX_TEST = 150         # candidates tested per country
+COUNTRIES = {"GB": "英国", "TR": "土耳其", "FR": "法国", "DE": "德国",
+             "ZA": "南非", "AU": "澳大利亚", "NZ": "新西兰", "HK": "香港",
+             "TW": "台湾", "ES": "西班牙", "IT": "意大利", "CH": "瑞士",
+             "SE": "瑞典", "PL": "波兰", "MY": "马来西亚", "TH": "泰国",
+             "IN": "印度", "PH": "菲律宾", "BR": "巴西", "EG": "埃及",
+             "NG": "尼日利亚", "IL": "以色列", "AE": "阿联酋"}
+MAX_KEEP = 8          # per country
+MAX_TEST = 120         # candidates tested per country
 TIMEOUT = 8
 LIST_URL = "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/all/data.json"
 
