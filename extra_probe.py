@@ -99,41 +99,41 @@ def test_one(entry):
 
 def main():
     out_path = sys.argv[sys.argv.index("--append") + 1] if "--append" in sys.argv else "out/nodes.txt"
-        try:
+    try:
         with urllib.request.urlopen(LIST_URL, timeout=30) as resp:
             data = json.load(resp)
-        except Exception as e:
+    except Exception as e:
         print(f"extra_probe: list fetch failed: {e}")
         return
     candidates = []
     for cc in COUNTRIES:
         pool = [x for x in data
-                    if x.get("geolocation", {}).get("country") == cc
-                    and x.get("protocol") in ("socks5", "http")]
+                if x.get("geolocation", {}).get("country") == cc
+                and x.get("protocol") in ("socks5", "http")]
         pool.sort(key=lambda x: 0 if x.get("anonymity") == "elite" else 1)
         candidates += [(cc, x["protocol"], x["ip"], int(x["port"])) for x in pool[:MAX_TEST]]
-        print(f"extra_probe: testing {len(candidates)} candidates")
-        kept = {cc: [] for cc in COUNTRIES}
-        with concurrent.futures.ThreadPoolExecutor(40) as ex:
+    print(f"extra_probe: testing {len(candidates)} candidates")
+    kept = {cc: [] for cc in COUNTRIES}
+    with concurrent.futures.ThreadPoolExecutor(40) as ex:
         for r in ex.map(test_one, candidates):
             if r:
                 kept[r[0]].append(r)
     try:
         edges = [ln.strip() for ln in open("edge_hosts.txt", encoding="utf-8")
                  if ln.strip() and not ln.startswith("#")]
-        except OSError:
-            edges = []
-        if not edges:
-            edges = ["www.shopify.com:443", "www.wto.org:8443"]
-        lines = []
-        for cc, name in COUNTRIES.items():
-            good = sorted(kept[cc], key=lambda r: r[4])[:MAX_KEEP]
-            print(f"extra_probe: {cc} kept {len(good)}")
-            for i, (_, proto, ip, port, _) in enumerate(good, 1):
-                edge = edges[(i - 1) % len(edges)]
-                if ":" not in edge:
-                    edge += ":443"
-                lines.append(f"{edge}#{name}-公共-{i:02d}${proto}://{ip}:{port}")
+    except OSError:
+        edges = []
+    if not edges:
+        edges = ["www.shopify.com:443", "www.wto.org:8443"]
+    lines = []
+    for cc, name in COUNTRIES.items():
+        good = sorted(kept[cc], key=lambda r: r[4])[:MAX_KEEP]
+        print(f"extra_probe: {cc} kept {len(good)}")
+        for i, (_, proto, ip, port, _) in enumerate(good, 1):
+            edge = edges[(i - 1) % len(edges)]
+            if ":" not in edge:
+                edge += ":443"
+            lines.append(f"{edge}#{name}-公共-{i:02d}${proto}://{ip}:{port}")
     if lines:
         with open(out_path, "a", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")
