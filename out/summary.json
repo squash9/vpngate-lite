@@ -1,23 +1,23 @@
 {
- "generated_at": "2026-12-27 21:49:33 UTC",
- "checked": 313,
- "ok": 130,
- "residential": 127,
+ "generated_at": "2026-12-28 02:05:05 UTC",
+ "checked": 319,
+ "ok": 131,
+ "residential": 124,
  "datacenter": 0,
- "dc_excluded": 132,
- "stable": 112,
+ "dc_excluded": 143,
+ "stable": 114,
  "countries": [
   "CA",
+  "GD",
   "ID",
   "JP",
   "KR",
   "MX",
   "RU",
-  "SA",
   "TH",
   "US",
   "VN"
  ],
- "median_mbps": 0.82,
- "median_up": 2.76
+ "median_mbps": 0.84,
+ "median_up": 3.1
 }
